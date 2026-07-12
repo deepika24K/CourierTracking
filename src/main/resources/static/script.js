@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:8081/api/shipments";
+const BASE_URL = "http://localhost:8080/api/shipments";
 
 // ===================================
 // Book Shipment
@@ -7,7 +7,6 @@ const BASE_URL = "http://localhost:8081/api/shipments";
 function bookShipment() {
 
     const shipment = {
-
         senderName: document.getElementById("senderName").value,
         senderAddress: document.getElementById("senderAddress").value,
         receiverName: document.getElementById("receiverName").value,
@@ -15,45 +14,40 @@ function bookShipment() {
         mobileNumber: document.getElementById("mobileNumber").value,
         pickupLocation: document.getElementById("pickupLocation").value,
         destination: document.getElementById("destination").value,
-        weight: parseFloat(document.getElementById("weight").value),
+        weight: Number(document.getElementById("weight").value),
         courierAgent: document.getElementById("courierAgent").value
-
     };
 
+    console.log("URL:", BASE_URL);
+    console.log("Shipment:", shipment);
+
     fetch(BASE_URL, {
-
         method: "POST",
-
         headers: {
             "Content-Type": "application/json"
         },
-
         body: JSON.stringify(shipment)
-
     })
+    .then(async response => {
 
-    .then(response => {
+        console.log("Status:", response.status);
+
+        const data = await response.text();
+
+        console.log("Response:", data);
 
         if (!response.ok) {
-            throw new Error("Booking Failed");
+            throw new Error(data);
         }
 
-        return response.json();
+        alert("Shipment Booked Successfully!");
 
     })
-
-    .then(data => {
-
-        alert("Shipment Booked Successfully!\n\nTracking ID : " + data.trackingId);
-
-        document.querySelectorAll(".form-box input").forEach(input => input.value = "");
-
-    })
-
     .catch(error => {
 
-        alert("Error Booking Shipment");
-        console.log(error);
+        console.error(error);
+
+        alert(error.message);
 
     });
 
