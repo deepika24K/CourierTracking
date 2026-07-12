@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Track Shipment</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🔍 Track Shipment</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="book.html">Book Shipment</a>
+<a href="track.html">Track Shipment</a>
+<a href="admin.html">Admin</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+</header>
+
+<div class="form-box">
+
+<h2>Track Your Shipment</h2>
+
+<input type="text" id="trackingId" placeholder="Enter Tracking ID">
+
+<br><br>
+
+<button onclick="trackShipment()">Track Shipment</button>
+
+</div>
+
+<div id="result" class="form-box" style="display:none;">
+
+<h2>Shipment Details</h2>
+
+<p><b>Tracking ID :</b> <span id="tId"></span></p>
+
+<p><b>Sender :</b> <span id="sender"></span></p>
+
+<p><b>Receiver :</b> <span id="receiver"></span></p>
+
+<p><b>Status :</b> <span id="status"></span></p>
+
+<p><b>Pickup :</b> <span id="pickup"></span></p>
+
+<p><b>Destination :</b> <span id="destination"></span></p>
+
+<p><b>Courier Agent :</b> <span id="agent"></span></p>
+
+<p><b>Weight :</b> <span id="weight"></span> kg</p>
+
+<p><b>Booking Date :</b> <span id="booking"></span></p>
+
+<p><b>Estimated Delivery :</b> <span id="delivery"></span></p>
+<hr><br>
+
+
+<h2>Shipment History</h2>
+
+<div id="history"></div>
+<h2>Shipment Progress</h2>
+
+<div class="timeline">
+
+<div class="step" id="stepBooked">
+    📦<br>
+    <span>Booked</span>
+</div>
+
+<div class="line"></div>
+
+<div class="step" id="stepPicked">
+    🚚<br>
+    <span>Picked Up</span>
+</div>
+
+<div class="line"></div>
+
+<div class="step" id="stepTransit">
+    🚛<br>
+    <span>In Transit</span>
+</div>
+
+<div class="line"></div>
+
+<div class="step" id="stepDelivery">
+    🏠<br>
+    <span>Delivered</span>
+</div>
+
+</div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

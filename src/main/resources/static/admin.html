@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>👨‍💼 Admin Dashboard</h1>
+
+<nav>
+
+<a href="index.html">Home</a>
+<a href="book.html">Book Shipment</a>
+<a href="track.html">Track Shipment</a>
+<a href="admin.html">Admin</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+</header>
+<section class="stats">
+
+<div class="stats-container">
+
+<div class="stat-box">
+<h2 id="totalShipments">0</h2>
+<p>Total Shipments</p>
+</div>
+
+<div class="stat-box">
+<h2 id="bookedCount">0</h2>
+<p>Booked</p>
+</div>
+
+<div class="stat-box">
+<h2 id="transitCount">0</h2>
+<p>In Transit</p>
+</div>
+
+<div class="stat-box">
+<h2 id="deliveredCount">0</h2>
+<p>Delivered</p>
+</div>
+
+</div>
+
+</section>
+<div class="search-box">
+
+<input type="text" id="searchBox" placeholder="Enter Tracking ID">
+
+<button onclick="searchShipment()">🔍 Search</button>
+
+<button onclick="loadShipments()">Show All</button>
+
+</div>
+<div class="form-box">
+
+<button onclick="loadShipments()">Load All Shipments</button>
+
+</div>
+
+<table class="shipment-table" id="shipmentTable">
+
+<thead>
+
+<tr>
+
+<th>Tracking ID</th>
+<th>Sender</th>
+<th>Receiver</th>
+<th>Status</th>
+<th>Destination</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+</tbody>
+
+</table>
+
+
+<script src="script.js"></script>
+setInterval(loadShipments,10000);
+<script>
+
+loadShipments();
+
+</script>
+</body>
+</html>
