@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:8080/api/shipments";
+const BASE_URL = "/api/shipments";
 
 // ===================================
 // Book Shipment
