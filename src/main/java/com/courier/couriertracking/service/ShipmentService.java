@@ -21,7 +21,8 @@ public class ShipmentService {
 
     // Create Shipment
     public Shipment createShipment(ShipmentRequest request) {
-
+    	System.out.println("MONGODB_URI = " + System.getenv("MONGODB_URI"));
+    	System.out.println("SPRING URI = " + System.getProperty("spring.data.mongodb.uri"));
         Shipment shipment = new Shipment();
 
         shipment.setTrackingId(TrackingNumberGenerator.generateTrackingId());
